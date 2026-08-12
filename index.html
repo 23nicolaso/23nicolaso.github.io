@@ -3,787 +3,724 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OLLIVIER, NICOLAS — PERSONNEL FILE 23-NO-2027</title>
-<meta name="description" content="Declassified personnel dossier of Nicolas Ollivier — Software Engineer & Systems Architect, NYU Tandon.">
+<title>Nicolas Ollivier · Software Engineer</title>
+<meta name="description" content="Nicolas Ollivier — CS @ NYU '27, software engineer. Games, markets, and cozy little apps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect x='5' y='4' width='6' height='7' rx='3' fill='%2363c74d'/><rect x='7' y='2' width='2' height='2' fill='%233e8948'/><rect x='6' y='6' width='1' height='2' fill='%23222'/><rect x='9' y='6' width='1' height='2' fill='%23222'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Special+Elite&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   THE OLLIVIER DOSSIER — declassified personnel file
-   ============================================================ */
-:root{
-  --table:#23261a;            /* dark briefing-room table       */
-  --table-2:#2d3120;
-  --paper:#d9cba4;            /* manila folder                  */
-  --paper-2:#cfc093;
-  --paper-edge:#b8a87c;
-  --ink:#2b2619;              /* typewriter ribbon              */
-  --ink-faded:#5a523d;
-  --olive:#4a5128;
-  --olive-deep:#363c1d;
-  --stamp-red:#a8232b;
-  --stamp-blue:#27406b;
-  --phos:#52ff7a;             /* CRT phosphor                   */
-  --phos-dim:#1d4a2a;
-  --crt:#091309;
-  --hazard:#caa937;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-::selection{background:var(--olive);color:var(--paper);}
-body{
-  background:
-    radial-gradient(1200px 700px at 70% -10%, rgba(255,255,255,.05), transparent 60%),
-    radial-gradient(900px 600px at 10% 110%, rgba(0,0,0,.35), transparent 60%),
-    linear-gradient(var(--table), var(--table-2));
-  color:var(--ink);
-  font-family:'Special Elite', 'Courier New', monospace;
-  cursor:crosshair;
-  overflow-x:hidden;
-}
-a{cursor:crosshair;}
+  :root{
+    --wood:#a0642e; --wood-dark:#5c2a10; --wood-light:#c9762e;
+    --parchment:#fff6d8; --parchment-deep:#f9e7b7;
+    --ink:#40200a; --ink-soft:#7a4a22;
+    --gold:#f7c948; --berry:#e4534b;
+  }
+  [data-season="spring"]{
+    --sky-top:#8fd3ff; --sky-bot:#d8f1ff;
+    --grass:#63c74d; --grass-dark:#3e8948;
+    --leaf:#4faf3e; --bloom:#ff9ebc; --accent:#e4534b;
+  }
+  [data-season="summer"]{
+    --sky-top:#5cb8f2; --sky-bot:#bfe8ff;
+    --grass:#4aa63c; --grass-dark:#2f7a30;
+    --leaf:#3f9a35; --bloom:#ffd23e; --accent:#e07b28;
+  }
+  [data-season="fall"]{
+    --sky-top:#f2b56b; --sky-bot:#ffe6bd;
+    --grass:#c98a3d; --grass-dark:#8f5a24;
+    --leaf:#d9622b; --bloom:#c23b2e; --accent:#c23b2e;
+  }
+  [data-season="winter"]{
+    --sky-top:#a8c8de; --sky-bot:#e8f3fa;
+    --grass:#eef6fb; --grass-dark:#b9d4e4;
+    --leaf:#9fc4d8; --bloom:#ffffff; --accent:#4e8bb5;
+  }
 
-/* ------- global grain ------- */
-body::after{
-  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity:.07;mix-blend-mode:overlay;
-}
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'VT323', monospace;
+    font-size:22px; line-height:1.45; color:var(--ink);
+    background:var(--parchment-deep);
+    background-image:
+      linear-gradient(rgba(92,42,16,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(92,42,16,.06) 1px, transparent 1px);
+    background-size:24px 24px;
+    transition:background-color .5s;
+  }
+  img, svg{ image-rendering:pixelated; }
+  a{ color:var(--accent); }
+  ::selection{ background:var(--gold); color:var(--ink); }
 
-/* ------- classification ticker bars ------- */
-.classbar{
-  position:fixed;left:0;right:0;z-index:100;
-  background:repeating-linear-gradient(45deg, #1a1a14 0 16px, var(--hazard) 16px 32px);
-  height:8px;
-}
-.classbar.top{top:0;} .classbar.bottom{bottom:0;}
-.classlabel{
-  position:fixed;top:8px;left:0;right:0;z-index:100;
-  background:var(--stamp-red);color:#f3e2c2;text-align:center;
-  font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.55em;text-indent:.55em;
-  font-size:11px;padding:4px 0 3px;text-transform:uppercase;
-  box-shadow:0 2px 10px rgba(0,0,0,.5);
-}
+  /* ---------- HERO / SKY ---------- */
+  .sky{
+    position:relative; overflow:hidden;
+    min-height:88vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(var(--sky-top), var(--sky-bot) 78%, var(--sky-bot));
+    transition:background .6s;
+    padding:90px 16px 150px;
+  }
+  .sun{ position:absolute; top:42px; left:8%; }
+  .cloud{ position:absolute; opacity:.92; animation:drift linear infinite; }
+  .cloud.c1{ top:9%;  animation-duration:70s; }
+  .cloud.c2{ top:22%; animation-duration:95s;  animation-delay:-40s; opacity:.75; }
+  .cloud.c3{ top:5%;  animation-duration:120s; animation-delay:-70s; opacity:.6; }
+  @keyframes drift{
+    from{ left:-220px; } to{ left:110%; }
+  }
 
-/* ============================================================
-   THE FOLDER
-   ============================================================ */
-.folder{
-  position:relative;max-width:1060px;margin:84px auto 70px;
-  background:
-    linear-gradient(115deg, rgba(255,255,255,.25), transparent 30%),
-    radial-gradient(1400px 900px at 50% 0%, var(--paper), var(--paper-2) 75%, var(--paper-edge));
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.12) inset,
-    0 30px 80px rgba(0,0,0,.65),
-    0 6px 18px rgba(0,0,0,.5);
-  border:1px solid #8d7d55;
-}
-/* folder tab */
-.folder::before{
-  content:"FILE № 23-NO-2027 · PERSONNEL";
-  position:absolute;top:-30px;left:48px;
-  background:linear-gradient(var(--paper), var(--paper-2));
-  border:1px solid #8d7d55;border-bottom:none;
-  padding:7px 26px 4px;font-family:'Oswald',sans-serif;font-weight:500;
-  font-size:12px;letter-spacing:.28em;color:var(--ink-faded);
-  border-radius:8px 8px 0 0;
-  box-shadow:0 -6px 14px rgba(0,0,0,.25);
-}
-/* punched filing holes */
-.folder::after{
-  content:"";position:absolute;top:120px;bottom:120px;left:22px;width:14px;
-  background:
-    radial-gradient(circle 7px at 50% 0%, var(--table) 6px, rgba(0,0,0,.4) 7px, transparent 8px),
-    radial-gradient(circle 7px at 50% 100%, var(--table) 6px, rgba(0,0,0,.4) 7px, transparent 8px);
-  background-repeat:no-repeat;pointer-events:none;
-}
-.page{padding:64px 84px 72px;position:relative;}
-@media(max-width:760px){.page{padding:48px 26px 56px;}}
+  /* HUD */
+  .hud{
+    position:absolute; top:14px; right:14px; z-index:5;
+    background:var(--parchment);
+    border:3px solid var(--wood-dark); border-radius:6px;
+    box-shadow:0 0 0 3px var(--wood-light), 0 4px 0 3px rgba(0,0,0,.25);
+    padding:8px 10px; text-align:center;
+  }
+  .hud .date{ font-size:20px; letter-spacing:1px; margin-bottom:6px; }
+  .seasons{ display:flex; gap:6px; justify-content:center; }
+  .season-btn{
+    width:34px; height:34px; cursor:pointer; padding:3px;
+    background:var(--parchment-deep);
+    border:2px solid var(--wood-dark); border-radius:4px;
+    display:grid; place-items:center;
+  }
+  .season-btn:hover{ background:var(--gold); }
+  .season-btn[aria-pressed="true"]{ background:var(--gold); box-shadow:inset 0 0 0 2px #fff3; }
+  .season-btn:focus-visible{ outline:3px solid var(--berry); outline-offset:2px; }
 
-/* paper fibre texture inside folder */
-.folder .fibre{
-  position:absolute;inset:0;pointer-events:none;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.40 0 0 0 0 0.27 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
-}
+  /* Wooden sign */
+  .sign{
+    position:relative; z-index:4; text-align:center;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 26px, rgba(0,0,0,.08) 26px 28px),
+      linear-gradient(#b06a32, var(--wood));
+    border:4px solid var(--wood-dark); border-radius:10px;
+    box-shadow:0 0 0 4px #7c3f16, 0 10px 0 4px rgba(0,0,0,.28);
+    padding:34px 40px 30px; max-width:640px;
+  }
+  .sign::before, .sign::after{
+    content:""; position:absolute; top:-42px; width:14px; height:42px;
+    background:#7c3f16; border:3px solid var(--wood-dark); border-bottom:none;
+  }
+  .sign::before{ left:18%; } .sign::after{ right:18%; }
+  .sign h1{
+    font-family:'Press Start 2P', monospace;
+    font-size:clamp(18px, 4.2vw, 30px); color:#ffe9b3;
+    text-shadow:3px 3px 0 var(--wood-dark); letter-spacing:1px;
+    margin-bottom:14px;
+  }
+  .sign .tagline{ color:#ffe9b3; font-size:24px; text-shadow:2px 2px 0 rgba(0,0,0,.35); }
+  .sign .tagline b{ color:var(--gold); font-weight:normal; }
+  .hero-actions{ margin-top:22px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
 
-/* ============================================================
-   STAMPS
-   ============================================================ */
-.stamp{
-  font-family:'Black Ops One',sans-serif;text-transform:uppercase;
-  display:inline-block;padding:.5em .9em;line-height:1;
-  border:4px double currentColor;border-radius:6px;
-  transform:rotate(var(--r,-6deg));
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0.25'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23s)'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0.25'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23s)'/%3E%3C/svg%3E");
-}
-.stamp.red{color:var(--stamp-red);}
-.stamp.blue{color:var(--stamp-blue);}
-.stamp.olive{color:var(--olive-deep);}
-.slam{opacity:0;animation:slam .42s cubic-bezier(.18,1.4,.4,1) forwards;animation-delay:var(--d,0s);}
-@keyframes slam{
-  0%{opacity:0;transform:rotate(var(--r,-6deg)) scale(2.8);filter:blur(3px);}
-  62%{opacity:1;transform:rotate(var(--r,-6deg)) scale(.94);filter:blur(0);}
-  100%{opacity:1;transform:rotate(var(--r,-6deg)) scale(1);}
-}
+  .btn{
+    font-family:'Press Start 2P', monospace; font-size:11px;
+    color:var(--ink); text-decoration:none; cursor:pointer;
+    background:var(--gold);
+    border:3px solid var(--wood-dark); border-radius:6px;
+    padding:11px 16px 10px;
+    box-shadow:0 4px 0 var(--wood-dark);
+    display:inline-block;
+  }
+  .btn.alt{ background:var(--parchment); }
+  .btn:hover{ transform:translateY(2px); box-shadow:0 2px 0 var(--wood-dark); }
+  .btn:active{ transform:translateY(4px); box-shadow:0 0 0 var(--wood-dark); }
+  .btn:focus-visible{ outline:3px solid var(--berry); outline-offset:3px; }
 
-/* ============================================================
-   COVER SHEET
-   ============================================================ */
-.cover{display:grid;grid-template-columns:1fr 240px;gap:44px;align-items:start;}
-@media(max-width:760px){.cover{grid-template-columns:1fr;}}
-.eyebrow{
-  font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;
-  letter-spacing:.42em;color:var(--stamp-red);text-transform:uppercase;
-  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
-  padding:7px 2px 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.eyebrow span:last-child{color:var(--ink-faded);}
-h1{
-  font-family:'Black Ops One',sans-serif;color:var(--ink);
-  font-size:clamp(44px,7.6vw,84px);line-height:.94;margin:26px 0 6px;
-  text-shadow:2px 2px 0 rgba(0,0,0,.08);
-}
-h1 .surname{display:block;color:var(--olive-deep);}
-.role-line{
-  font-family:'Oswald',sans-serif;font-weight:300;text-transform:uppercase;
-  letter-spacing:.34em;font-size:clamp(12px,1.8vw,16px);color:var(--ink-faded);
-  margin:14px 0 28px;min-height:1.4em;
-}
-.role-line .cursor{display:inline-block;width:.62em;height:1.05em;background:var(--ink);vertical-align:-0.15em;margin-left:3px;animation:blink 1s steps(1) infinite;}
-@keyframes blink{50%{opacity:0;}}
+  /* Farm strip at hero bottom */
+  .farm{
+    position:absolute; left:0; right:0; bottom:0; height:110px;
+    background:var(--grass); transition:background .6s;
+  }
+  .farm::before{
+    content:""; position:absolute; top:-12px; left:0; right:0; height:12px;
+    background:repeating-linear-gradient(90deg, var(--grass) 0 14px, transparent 14px 28px);
+    transition:background .6s;
+  }
+  .farm::after{
+    content:""; position:absolute; bottom:0; left:0; right:0; height:26px;
+    background:var(--grass-dark); opacity:.5;
+  }
+  .crops{
+    position:absolute; bottom:64px; left:0; right:0;
+    display:flex; justify-content:space-evenly; align-items:flex-end;
+  }
+  .crop{ transform-origin:50% 100%; animation:sway 4.5s ease-in-out infinite; }
+  .crop:nth-child(2n){ animation-delay:-1.4s; }
+  .crop:nth-child(3n){ animation-delay:-2.6s; animation-duration:5.4s; }
+  @keyframes sway{ 0%,100%{ transform:rotate(-2.5deg); } 50%{ transform:rotate(2.5deg); } }
+  .junimo{
+    position:absolute; bottom:70px; left:12%;
+    animation:hop 1.6s ease-in-out infinite;
+  }
+  @keyframes hop{
+    0%,100%{ transform:translateY(0) }
+    30%{ transform:translateY(-16px) }
+    45%{ transform:translateY(0) }
+  }
+  .scroll-hint{
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    z-index:4; font-size:19px; color:var(--ink);
+    background:var(--parchment); border:2px solid var(--wood-dark); border-radius:6px;
+    padding:2px 12px; opacity:.9;
+  }
 
-.meta-form{border:2px solid var(--ink);font-size:14px;}
-.meta-form .row{display:grid;grid-template-columns:170px 1fr;border-bottom:1px solid var(--ink-faded);}
-.meta-form .row:last-child{border-bottom:none;}
-.meta-form .k{
-  font-family:'Oswald',sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;
-  text-transform:uppercase;background:rgba(74,81,40,.16);padding:10px 14px;color:var(--olive-deep);
-  border-right:1px solid var(--ink-faded);display:flex;align-items:center;
-}
-.meta-form .v{padding:9px 16px;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
-@media(max-width:560px){.meta-form .row{grid-template-columns:120px 1fr;}}
+  /* ---------- SECTIONS ---------- */
+  main{ max-width:960px; margin:0 auto; padding:70px 18px 40px; }
+  section{ margin-bottom:78px; }
 
-/* photo box */
-.photo{position:relative;transform:rotate(2.4deg);margin-top:18px;}
-.photo .frame{
-  background:#10130c;border:3px solid var(--ink);aspect-ratio:4/5;
-  position:relative;overflow:hidden;
-  box-shadow:8px 10px 0 rgba(43,38,25,.22);
-}
-.photo .frame svg{position:absolute;inset:0;width:100%;height:100%;}
-.photo .tape{
-  position:absolute;width:110px;height:30px;background:rgba(216,202,156,.8);
-  border-left:1px dashed rgba(43,38,25,.3);border-right:1px dashed rgba(43,38,25,.3);
-  box-shadow:0 2px 5px rgba(0,0,0,.22);
-}
-.photo .tape.tl{top:-14px;left:-30px;transform:rotate(-38deg);}
-.photo .tape.br{bottom:-14px;right:-30px;transform:rotate(-38deg);}
-.photo figcaption{
-  font-size:12px;color:var(--ink-faded);text-align:center;margin-top:12px;letter-spacing:.08em;
-}
-.cover-stamps{position:absolute;top:30px;right:64px;display:flex;flex-direction:column;gap:14px;align-items:flex-end;z-index:5;}
-.cover-stamps .stamp{font-size:clamp(14px,2vw,21px);}
-@media(max-width:760px){.cover-stamps{position:static;flex-direction:row;margin-bottom:26px;}}
+  .banner{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:26px;
+  }
+  .banner h2{
+    font-family:'Press Start 2P', monospace; font-size:clamp(14px,2.6vw,19px);
+    color:#ffe9b3; text-shadow:2px 2px 0 var(--wood-dark);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 18px, rgba(0,0,0,.08) 18px 20px),
+      linear-gradient(#b06a32, var(--wood));
+    border:3px solid var(--wood-dark); border-radius:8px;
+    box-shadow:0 4px 0 rgba(0,0,0,.22);
+    padding:13px 20px 11px;
+  }
+  .banner .rule{ flex:1; height:4px; background:var(--wood-dark); border-radius:2px; opacity:.35; }
+  .banner .eyebrow{ font-size:19px; color:var(--ink-soft); white-space:nowrap; }
 
-/* ============================================================
-   SECTION CHROME
-   ============================================================ */
-section{margin-top:90px;}
-.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:8px;flex-wrap:wrap;}
-.sec-head .no{
-  font-family:'Black Ops One',sans-serif;font-size:15px;color:var(--paper);
-  background:var(--olive-deep);padding:6px 12px 4px;letter-spacing:.1em;
-}
-.sec-head h2{
-  font-family:'Black Ops One',sans-serif;font-size:clamp(24px,3.6vw,38px);
-  letter-spacing:.04em;color:var(--ink);text-transform:uppercase;
-}
-.sec-head .form-no{margin-left:auto;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--ink-faded);text-transform:uppercase;}
-.morse{
-  font-size:11px;letter-spacing:.4em;color:var(--ink-faded);margin-bottom:34px;
-  white-space:nowrap;overflow:hidden;
-}
+  .panel{
+    background:var(--parchment);
+    border:3px solid var(--wood-dark); border-radius:8px;
+    box-shadow:0 0 0 4px var(--wood-light), 0 0 0 7px var(--wood-dark), 0 8px 0 7px rgba(0,0,0,.18);
+    padding:26px 28px;
+  }
 
-/* scroll reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
-.rv.in{opacity:1;transform:none;}
+  /* About */
+  .about{ display:flex; gap:26px; align-items:center; }
+  .about .portrait{
+    flex:0 0 auto; background:var(--sky-bot);
+    border:3px solid var(--wood-dark); border-radius:6px; padding:8px;
+    box-shadow:inset 0 0 0 3px var(--wood-light);
+  }
+  .about p + p{ margin-top:12px; }
 
-/* ============================================================
-   §01 SUBJECT PROFILE — redactions
-   ============================================================ */
-.profile p{font-size:17px;line-height:2.05;max-width:62ch;}
-.profile p + p{margin-top:18px;}
-.redact{
-  position:relative;white-space:nowrap;padding:0 .35em;color:transparent;
-  background:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;
-  transition:color .35s ease, background .35s ease;cursor:help;
-}
-.redact:hover{color:var(--stamp-red);background:rgba(168,35,43,.12);}
-.declass-hint{
-  display:inline-block;margin-top:26px;font-family:'Oswald',sans-serif;font-size:11px;
-  letter-spacing:.3em;text-transform:uppercase;color:var(--stamp-red);
-  border:1px dashed var(--stamp-red);padding:7px 14px;
-  animation:hintpulse 2.4s ease-in-out infinite;
-}
-@keyframes hintpulse{50%{opacity:.45;}}
+  /* Quests */
+  .quest{ position:relative; padding-left:16px; }
+  .quest + .quest{ margin-top:22px; padding-top:22px; border-top:3px dashed rgba(92,42,16,.3); }
+  .quest-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; }
+  .quest-head h3{
+    font-family:'Press Start 2P', monospace; font-size:14px; line-height:1.6;
+    color:var(--ink);
+  }
+  .quest-head .where{ color:var(--ink-soft); font-size:20px; }
+  .stamp{
+    margin-left:auto; font-size:18px; color:#2f7a30; white-space:nowrap;
+    border:2px solid #2f7a30; border-radius:4px; padding:1px 8px;
+    transform:rotate(-3deg); background:#e7f6e3;
+  }
+  [data-season="winter"] .stamp{ background:#dff0e6; }
+  .quest ul{ margin:10px 0 0 22px; }
+  .quest li{ margin-top:5px; }
+  .quest li::marker{ content:"✦ "; color:var(--accent); }
 
-/* ============================================================
-   §02 DEPLOYMENT RADAR
-   ============================================================ */
-.radar-wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:46px;align-items:center;}
-@media(max-width:820px){.radar-wrap{grid-template-columns:1fr;}}
-.radar-cap{
-  margin-top:16px;text-align:center;font-family:'Oswald',sans-serif;font-size:11px;
-  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faded);
-}
-.radar{
-  position:relative;aspect-ratio:1;border-radius:50%;
-  background:
-    radial-gradient(circle at 50% 38%, #122b14, var(--crt) 70%);
-  border:10px solid #1b1d14;outline:2px solid #3c4026;
-  box-shadow:
-    0 0 0 6px #14160e,
-    inset 0 0 60px rgba(0,0,0,.85),
-    0 14px 40px rgba(0,0,0,.6),
-    inset 0 0 24px rgba(82,255,122,.12);
-  overflow:hidden;
-}
-.radar .rings{position:absolute;inset:0;border-radius:50%;
-  background:
-    radial-gradient(circle, transparent 24.5%, var(--phos-dim) 25%, transparent 25.8%),
-    radial-gradient(circle, transparent 49.5%, var(--phos-dim) 50%, transparent 50.8%),
-    radial-gradient(circle, transparent 74.5%, var(--phos-dim) 75%, transparent 75.8%),
-    linear-gradient(var(--phos-dim), var(--phos-dim)) 50% 0/1px 100% no-repeat,
-    linear-gradient(var(--phos-dim), var(--phos-dim)) 0 50%/100% 1px no-repeat;
-  opacity:.9;
-}
-.radar .sweep{
-  position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg, rgba(82,255,122,.5), rgba(82,255,122,.06) 18%, transparent 26%);
-  animation:sweep 4.6s linear infinite;
-  mix-blend-mode:screen;
-}
-@keyframes sweep{to{transform:rotate(360deg);}}
-.radar .scan{
-  position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.28) 2px 4px);
-}
-.radar .glass{
-  position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 32% 24%, rgba(255,255,255,.14), transparent 42%);
-}
-.blip{
-  position:absolute;width:9px;height:9px;border-radius:50%;
-  background:var(--phos);box-shadow:0 0 10px var(--phos),0 0 22px rgba(82,255,122,.6);
-  transform:translate(-50%,-50%);
-  animation:blip 4.6s ease-out infinite;animation-delay:var(--bd,0s);
-}
-@keyframes blip{
-  0%,7%{opacity:1;transform:translate(-50%,-50%) scale(1);}
-  10%{opacity:1;transform:translate(-50%,-50%) scale(1.7);}
-  60%{opacity:.25;}
-  100%{opacity:1;transform:translate(-50%,-50%) scale(1);}
-}
-.blip span{
-  position:absolute;left:13px;top:-4px;font-family:'Oswald',sans-serif;font-size:10px;
-  letter-spacing:.18em;color:var(--phos);white-space:nowrap;text-shadow:0 0 8px rgba(82,255,122,.8);
-}
-.blip.flip span{left:auto;right:13px;}
-.deploy-log{font-size:15px;}
-.deploy-log .entry{
-  display:grid;grid-template-columns:118px 1fr;gap:18px;
-  padding:18px 4px;border-bottom:1px dashed var(--ink-faded);
-}
-.deploy-log .entry:first-child{border-top:1px dashed var(--ink-faded);}
-.deploy-log .when{
-  font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;
-  color:var(--olive-deep);padding-top:3px;
-}
-.deploy-log .what b{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
-.deploy-log .what i{font-style:normal;color:var(--ink-faded);font-size:13.5px;display:block;margin:2px 0 8px;letter-spacing:.04em;}
-.deploy-log .what p{line-height:1.75;font-size:14.5px;}
-.tag-active{
-  display:inline-block;margin-left:10px;font-family:'Oswald',sans-serif;font-size:10px;
-  letter-spacing:.24em;color:var(--paper);background:var(--stamp-red);padding:3px 8px 2px;
-  vertical-align:2px;animation:hintpulse 1.6s ease-in-out infinite;
-}
+  /* Shipping bin (projects) */
+  .bin-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(270px,1fr)); gap:22px; }
+  .item-card{
+    background:var(--parchment);
+    border:3px solid var(--wood-dark); border-radius:8px;
+    box-shadow:0 0 0 3px var(--wood-light), 0 6px 0 3px rgba(0,0,0,.18);
+    padding:18px 18px 16px;
+    display:flex; flex-direction:column; gap:10px;
+    transition:transform .15s;
+  }
+  .item-card:hover{ transform:translateY(-4px); }
+  .item-top{ display:flex; align-items:center; gap:12px; }
+  .item-icon{
+    width:52px; height:52px; flex:0 0 auto;
+    background:var(--parchment-deep);
+    border:2px solid var(--wood-dark); border-radius:6px;
+    display:grid; place-items:center;
+  }
+  .item-card h3{ font-family:'Press Start 2P', monospace; font-size:12.5px; line-height:1.55; }
+  .item-card p{ flex:1; font-size:21px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{
+    font-size:17px; color:var(--ink);
+    background:var(--parchment-deep); border:2px solid var(--ink-soft); border-radius:4px;
+    padding:0 8px;
+  }
+  .sold{ font-size:18px; color:var(--ink-soft); }
+  .sold b{ color:var(--accent); font-weight:normal; }
+  .item-link{ font-size:19px; }
 
-/* ============================================================
-   §03 OPERATIONS — mission briefs
-   ============================================================ */
-.ops{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;}
-@media(max-width:760px){.ops{grid-template-columns:1fr;}}
-.op{
-  position:relative;background:linear-gradient(168deg, #e3d7b2, #d3c498);
-  border:1.5px solid var(--ink-faded);padding:28px 26px 24px;
-  transform:rotate(var(--tilt,0deg));
-  box-shadow:0 10px 24px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
-}
-.op:hover{transform:rotate(0deg) translateY(-7px) scale(1.015);box-shadow:0 24px 48px rgba(0,0,0,.32), 0 4px 10px rgba(0,0,0,.2);z-index:3;}
-.op.wide{grid-column:1/-1;background:linear-gradient(168deg,#e8dcb8,#d6c79b);border-width:2px;border-color:var(--stamp-red);}
-.op.wide h3{font-size:26px;}
-.op.wide p{max-width:72ch;}
-.op .clip{ /* paperclip */
-  position:absolute;top:-15px;left:26px;width:16px;height:42px;border:3px solid #8a8678;
-  border-radius:8px 8px 10px 10px;border-bottom:none;opacity:.9;
-  box-shadow:inset 0 0 2px rgba(255,255,255,.6);
-}
-.op .clip::after{content:"";position:absolute;inset:6px 3px -8px;border:2px solid #a39e8d;border-radius:6px;border-bottom:none;}
-.op .op-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;}
-.op h3{
-  font-family:'Black Ops One',sans-serif;font-size:21px;letter-spacing:.02em;
-  color:var(--olive-deep);text-transform:uppercase;line-height:1.15;
-}
-.op h3 small{display:block;font-family:'Oswald',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.32em;color:var(--stamp-red);margin-bottom:5px;}
-.op .status{font-size:11px;flex-shrink:0;--r:8deg;padding:.45em .6em;}
-.op p{font-size:14.5px;line-height:1.85;margin:12px 0 18px;}
-.op .gear{display:flex;flex-wrap:wrap;gap:7px;}
-.op .gear span{
-  font-family:'Oswald',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.18em;
-  text-transform:uppercase;border:1px solid var(--ink-faded);padding:4px 9px 3px;color:var(--ink-faded);
-  background:rgba(74,81,40,.07);
-}
-.op .oplink{
-  display:inline-block;margin-top:18px;font-family:'Oswald',sans-serif;font-weight:600;
-  font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--stamp-blue);
-  text-decoration:none;border-bottom:2px solid var(--stamp-blue);padding-bottom:2px;
-  transition:color .25s, border-color .25s, letter-spacing .25s;
-}
-.op .oplink:hover{color:var(--stamp-red);border-color:var(--stamp-red);letter-spacing:.34em;}
+  /* Inventory (skills) */
+  .inv{ display:grid; grid-template-columns:repeat(auto-fit, minmax(96px,1fr)); gap:14px; }
+  .slot{
+    position:relative; text-align:center; cursor:default;
+    background:var(--parchment-deep);
+    border:3px solid var(--wood-dark); border-radius:6px;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.5), 0 4px 0 rgba(0,0,0,.15);
+    padding:12px 6px 8px;
+  }
+  .slot:hover, .slot:focus-visible{ background:var(--gold); outline:none; }
+  .slot .label{ display:block; font-size:18px; margin-top:6px; line-height:1.1; }
+  .tip{
+    display:none; position:absolute; bottom:calc(100% + 10px); left:50%;
+    transform:translateX(-50%); z-index:9;
+    width:max-content; max-width:230px;
+    background:var(--parchment); border:3px solid var(--wood-dark); border-radius:6px;
+    box-shadow:0 0 0 2px var(--wood-light), 0 4px 0 2px rgba(0,0,0,.25);
+    padding:8px 12px; font-size:18px; line-height:1.3; text-align:left; white-space:normal;
+  }
+  .tip b{ display:block; color:var(--accent); font-weight:normal; }
+  .slot:hover .tip, .slot:focus-visible .tip{ display:block; }
 
-/* ============================================================
-   §04 PROFICIENCY — ammo pips
-   ============================================================ */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;border:2px solid var(--ink);padding:34px 38px;background:rgba(74,81,40,.05);}
-@media(max-width:700px){.skills{grid-template-columns:1fr;padding:26px 22px;}}
-.skill{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:13px 0;border-bottom:1px dotted var(--ink-faded);}
-.skill .name{font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;}
-.pips{display:flex;gap:5px;}
-.pips i{
-  width:17px;height:11px;background:transparent;border:1.5px solid var(--olive-deep);
-  transform:skewX(-16deg);transition:background .3s ease;
-}
-.skill.in .pips i.f{background:var(--olive-deep);}
-.skill.in .pips i.f:nth-child(1){transition-delay:.05s;}
-.skill.in .pips i.f:nth-child(2){transition-delay:.15s;}
-.skill.in .pips i.f:nth-child(3){transition-delay:.25s;}
-.skill.in .pips i.f:nth-child(4){transition-delay:.35s;}
-.skill.in .pips i.f:nth-child(5){transition-delay:.45s;}
-.skills-foot{grid-column:1/-1;margin-top:20px;font-size:12px;color:var(--ink-faded);letter-spacing:.06em;}
+  /* Education */
+  .bundle{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .bundle-text{ flex:1; min-width:240px; }
+  .bundle h3{ font-family:'Press Start 2P', monospace; font-size:14px; line-height:1.6; margin-bottom:8px; }
+  .bundle .meta{ color:var(--ink-soft); font-size:20px; }
+  .hearts{ margin-top:8px; display:flex; gap:5px; align-items:center; font-size:18px; color:var(--ink-soft); }
 
-/* annex — simulated combat record */
-.annex{
-  margin-top:30px;border:2px dashed var(--olive-deep);padding:24px 30px 20px;
-  background:rgba(74,81,40,.07);position:relative;
-}
-.annex-head{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-  font-family:'Black Ops One',sans-serif;font-size:16px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--olive-deep);margin-bottom:16px;
-}
-.annex-rows{display:grid;gap:0;}
-.annex-row{
-  display:grid;grid-template-columns:180px 1fr auto;gap:16px;align-items:baseline;
-  padding:11px 2px;border-bottom:1px dotted var(--ink-faded);font-size:14px;
-}
-.annex-row:first-child{border-top:1px dotted var(--ink-faded);}
-.annex-row b{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.2em;color:var(--ink);}
-.annex-row i{font-style:normal;color:var(--ink-faded);font-size:12.5px;letter-spacing:.06em;}
-.annex-row em{font-style:normal;font-family:'Oswald',sans-serif;font-weight:500;font-size:12px;letter-spacing:.18em;color:var(--stamp-red);}
-@media(max-width:620px){.annex-row{grid-template-columns:1fr;gap:3px;}}
-.annex-note{margin-top:16px;font-size:12px;color:var(--ink-faded);letter-spacing:.05em;line-height:1.8;}
+  /* Letter (contact) */
+  .letter{
+    position:relative; max-width:640px; margin:0 auto; text-align:center;
+    background:
+      linear-gradient(rgba(247,201,72,.12), transparent 30%),
+      var(--parchment);
+    padding:40px 34px 34px;
+  }
+  .letter::before{
+    content:""; position:absolute; top:14px; left:14px; right:14px; bottom:14px;
+    border:2px dashed rgba(92,42,16,.35); border-radius:6px; pointer-events:none;
+  }
+  .letter p{ max-width:440px; margin:0 auto 10px; }
+  .letter .sig{ margin-top:14px; font-size:24px; color:var(--ink-soft); }
+  .letter .hero-actions{ margin-top:20px; }
+  .seal{ margin:6px auto 14px; }
 
-/* ============================================================
-   §05 COMMS
-   ============================================================ */
-.comms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-@media(max-width:700px){.comms{grid-template-columns:1fr;}}
-.freq{
-  display:block;text-decoration:none;border:2px solid var(--ink);padding:22px 22px 18px;
-  color:var(--ink);position:relative;overflow:hidden;background:rgba(217,203,164,.4);
-  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-}
-.freq::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--olive-deep);
-  transition:width .35s cubic-bezier(.2,.8,.2,1);
-}
-.freq:hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(0,0,0,.25);}
-.freq:hover::before{width:100%;}
-.freq *{position:relative;z-index:1;transition:color .3s ease;}
-.freq:hover *{color:var(--paper);}
-.freq .ch{font-family:'Oswald',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.34em;color:var(--stamp-red);text-transform:uppercase;}
-.freq .id{font-family:'Black Ops One',sans-serif;font-size:19px;margin:9px 0 4px;text-transform:uppercase;}
-.freq .hz{font-size:12.5px;color:var(--ink-faded);letter-spacing:.06em;}
+  /* Footer */
+  footer{
+    position:relative; margin-top:60px;
+    background:var(--grass); transition:background .6s;
+    padding:40px 16px 26px; text-align:center;
+    color:var(--ink); font-size:19px;
+  }
+  footer::before{
+    content:""; position:absolute; top:-12px; left:0; right:0; height:12px;
+    background:repeating-linear-gradient(90deg, var(--grass) 0 14px, transparent 14px 28px);
+    transition:background .6s;
+  }
+  [data-season="winter"] footer, [data-season="winter"] footer a{ color:#2b4a5e; }
+  footer .mini-junimos{ display:flex; justify-content:center; gap:26px; margin-bottom:14px; }
+  footer .mini-junimos svg:nth-child(2){ transform:translateY(-6px); }
+  footer a{ color:inherit; }
+  footer .fine{ opacity:.75; font-size:17px; margin-top:8px; }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.dossier-foot{
-  margin-top:96px;border-top:3px double var(--ink);padding-top:30px;
-  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;
-}
-.barcode{display:flex;align-items:flex-end;gap:2px;height:46px;}
-.barcode i{background:var(--ink);width:var(--w,2px);height:100%;}
-.barcode i:nth-child(4n){height:80%;}
-.foot-meta{font-size:11.5px;color:var(--ink-faded);line-height:1.9;letter-spacing:.1em;text-transform:uppercase;font-family:'Oswald',sans-serif;}
-.foot-meta b{color:var(--stamp-red);font-weight:600;}
+  @media (max-width:640px){
+    body{ font-size:20px; }
+    .about{ flex-direction:column; text-align:center; }
+    .quest-head .stamp{ margin-left:0; }
+    .sign{ padding:26px 20px 24px; }
+    .hud{ transform:scale(.9); transform-origin:top right; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
 </style>
 </head>
-<body>
+<body data-season="summer">
 
-<div class="classbar top"></div>
-<div class="classlabel">Top Secret — Eyes Only — Unauthorized Disclosure Subject to Recruitment</div>
-<div class="classbar bottom"></div>
+<!-- reusable pixel sprites -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="px-junimo">
+      <rect x="4" y="5" width="8" height="8" rx="4" fill="var(--leaf)"/>
+      <rect x="3" y="8" width="1" height="3" fill="var(--leaf)"/>
+      <rect x="12" y="8" width="1" height="3" fill="var(--leaf)"/>
+      <rect x="7" y="2" width="1" height="3" fill="var(--grass-dark)"/>
+      <rect x="8" y="1" width="2" height="2" fill="var(--bloom)"/>
+      <rect x="6" y="8" width="1" height="2" fill="#26160a"/>
+      <rect x="9" y="8" width="1" height="2" fill="#26160a"/>
+    </g>
+    <g id="px-heart">
+      <path d="M3 2h3v1h1v1h2V3h1V2h3v1h1v3h-1v2h-1v1h-1v1h-1v1h-1v1h-2v-1H6v-1H5V9H4V8H3V6H2V3h1z" fill="var(--berry)"/>
+      <rect x="4" y="3" width="2" height="1" fill="#ff9c96"/>
+    </g>
+    <g id="px-star">
+      <path d="M7 1h2v3h1v1h3v2h-1v1h-1v3h-1v1h-1v-1H8v1H7v-1H6v-3H5V8H4V7H3V5h3V4h1z" fill="var(--gold)"/>
+      <rect x="6" y="4" width="1" height="1" fill="#fff2c2"/>
+    </g>
+    <g id="px-crop-a"><!-- berry bush -->
+      <rect x="3" y="8" width="10" height="6" rx="2" fill="var(--leaf)"/>
+      <rect x="5" y="6" width="6" height="3" fill="var(--leaf)"/>
+      <rect x="5" y="10" width="2" height="2" fill="var(--bloom)"/>
+      <rect x="9" y="9" width="2" height="2" fill="var(--bloom)"/>
+      <rect x="7" y="12" width="2" height="2" fill="var(--bloom)"/>
+    </g>
+    <g id="px-crop-b"><!-- tall sprout -->
+      <rect x="7" y="4" width="2" height="10" fill="var(--grass-dark)"/>
+      <rect x="4" y="5" width="3" height="2" fill="var(--leaf)"/>
+      <rect x="9" y="8" width="3" height="2" fill="var(--leaf)"/>
+      <rect x="6" y="1" width="4" height="4" fill="var(--bloom)"/>
+      <rect x="7" y="2" width="2" height="2" fill="var(--gold)"/>
+    </g>
+    <g id="px-crop-c"><!-- pumpkin -->
+      <rect x="3" y="8" width="10" height="6" rx="3" fill="var(--accent)"/>
+      <rect x="5" y="8" width="1" height="6" fill="rgba(0,0,0,.15)"/>
+      <rect x="10" y="8" width="1" height="6" fill="rgba(0,0,0,.15)"/>
+      <rect x="7" y="6" width="2" height="3" fill="var(--grass-dark)"/>
+      <rect x="9" y="5" width="3" height="2" fill="var(--leaf)"/>
+    </g>
+    <g id="px-sun">
+      <rect x="5" y="5" width="6" height="6" rx="3" fill="#ffd94a"/>
+      <rect x="7" y="1" width="2" height="2" fill="#ffd94a"/>
+      <rect x="7" y="13" width="2" height="2" fill="#ffd94a"/>
+      <rect x="1" y="7" width="2" height="2" fill="#ffd94a"/>
+      <rect x="13" y="7" width="2" height="2" fill="#ffd94a"/>
+      <rect x="3" y="3" width="2" height="2" fill="#ffe89a"/>
+      <rect x="11" y="3" width="2" height="2" fill="#ffe89a"/>
+      <rect x="3" y="11" width="2" height="2" fill="#ffe89a"/>
+      <rect x="11" y="11" width="2" height="2" fill="#ffe89a"/>
+    </g>
+    <g id="px-cloud">
+      <rect x="2" y="6" width="20" height="5" rx="2" fill="#ffffff"/>
+      <rect x="5" y="3" width="8" height="4" rx="2" fill="#ffffff"/>
+      <rect x="13" y="4" width="6" height="3" rx="1" fill="#ffffff"/>
+    </g>
+    <g id="px-scroll">
+      <rect x="3" y="2" width="10" height="12" fill="#f4e3b1"/>
+      <rect x="2" y="1" width="12" height="2" rx="1" fill="var(--wood-light)"/>
+      <rect x="2" y="13" width="12" height="2" rx="1" fill="var(--wood-light)"/>
+      <rect x="5" y="5" width="6" height="1" fill="var(--ink-soft)"/>
+      <rect x="5" y="7" width="6" height="1" fill="var(--ink-soft)"/>
+      <rect x="5" y="9" width="4" height="1" fill="var(--ink-soft)"/>
+    </g>
+    <g id="px-gem">
+      <path d="M5 2h6v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5V8H4V7H3V6H2V4h1V3h1V2z" transform="translate(1 2)" fill="var(--item, #7fb6d9)"/>
+      <rect x="6" y="5" width="2" height="2" fill="#ffffff" opacity=".55"/>
+    </g>
+    <g id="px-potion">
+      <rect x="6" y="1" width="4" height="3" fill="var(--wood-light)"/>
+      <rect x="4" y="5" width="8" height="9" rx="3" fill="var(--item, #63c74d)"/>
+      <rect x="5" y="8" width="6" height="5" rx="2" fill="#ffffff" opacity=".25"/>
+    </g>
+    <g id="px-book">
+      <rect x="2" y="3" width="12" height="10" rx="1" fill="var(--item, #c23b2e)"/>
+      <rect x="7" y="3" width="1" height="10" fill="#fff" opacity=".5"/>
+      <rect x="4" y="6" width="2" height="1" fill="#fff" opacity=".7"/>
+      <rect x="10" y="6" width="2" height="1" fill="#fff" opacity=".7"/>
+    </g>
+  </defs>
+</svg>
 
-<main class="folder">
-  <div class="fibre"></div>
+<header class="sky">
+  <svg class="sun" width="72" height="72" viewBox="0 0 16 16" aria-hidden="true"><use href="#px-sun"/></svg>
+  <svg class="cloud c1" width="150" height="80" viewBox="0 0 24 13" aria-hidden="true"><use href="#px-cloud"/></svg>
+  <svg class="cloud c2" width="110" height="60" viewBox="0 0 24 13" aria-hidden="true"><use href="#px-cloud"/></svg>
+  <svg class="cloud c3" width="190" height="100" viewBox="0 0 24 13" aria-hidden="true"><use href="#px-cloud"/></svg>
 
-  <div class="page">
-
-    <!-- ====================== COVER SHEET ====================== -->
-    <div class="cover-stamps">
-      <span class="stamp red slam" style="--r:-7deg;--d:.55s;font-size:clamp(18px,2.6vw,27px);">Top&nbsp;Secret</span>
-      <span class="stamp blue slam" style="--r:4deg;--d:1.05s;">Declassified · 10 Jun 2026</span>
+  <div class="hud" role="group" aria-label="Season and date">
+    <div class="date" id="hud-date">Mon. 11</div>
+    <div class="seasons">
+      <button class="season-btn" data-set-season="spring" aria-label="Spring theme" title="Spring">
+        <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="6" width="4" height="4" fill="#f7c948"/><rect x="6" y="2" width="4" height="3" fill="#ff9ebc"/>
+          <rect x="6" y="11" width="4" height="3" fill="#ff9ebc"/><rect x="2" y="6" width="3" height="4" fill="#ff9ebc"/>
+          <rect x="11" y="6" width="3" height="4" fill="#ff9ebc"/>
+        </svg>
+      </button>
+      <button class="season-btn" data-set-season="summer" aria-label="Summer theme" title="Summer">
+        <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-sun"/></svg>
+      </button>
+      <button class="season-btn" data-set-season="fall" aria-label="Fall theme" title="Fall">
+        <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="9" width="2" height="6" fill="#8f5a24"/><rect x="4" y="2" width="8" height="7" rx="2" fill="#d9622b"/>
+          <rect x="6" y="4" width="2" height="2" fill="#f2b56b"/>
+        </svg>
+      </button>
+      <button class="season-btn" data-set-season="winter" aria-label="Winter theme" title="Winter">
+        <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="7" y="1" width="2" height="14" fill="#7fb6d9"/><rect x="1" y="7" width="14" height="2" fill="#7fb6d9"/>
+          <rect x="3" y="3" width="2" height="2" fill="#a8d4ec"/><rect x="11" y="11" width="2" height="2" fill="#a8d4ec"/>
+          <rect x="11" y="3" width="2" height="2" fill="#a8d4ec"/><rect x="3" y="11" width="2" height="2" fill="#a8d4ec"/>
+        </svg>
+      </button>
     </div>
-
-    <header class="cover">
-      <div>
-        <div class="eyebrow"><span>War Office — Personnel Records Division</span><span>Copy 1 of 1</span></div>
-        <h1>NICOLAS<span class="surname">OLLIVIER</span></h1>
-        <div class="role-line"><span id="typed"></span><span class="cursor"></span></div>
-
-        <div class="meta-form">
-          <div class="row"><div class="k">Service №</div><div class="v">23-NICOLASO</div></div>
-          <div class="row"><div class="k">Branch</div><div class="v">Software Engineering / Systems Architecture</div></div>
-          <div class="row"><div class="k">Citizenship</div><div class="v">Dual National — United States ∕ France</div></div>
-          <div class="row"><div class="k">Garrison</div><div class="v">NYU Tandon — B.S. Computer Science, Finance Minor · early discharge JAN 2027</div></div>
-          <div class="row"><div class="k">Citations</div><div class="v">Dean's List 2024–25 · GPA 3.56 / 4.0 · graduating one semester early</div></div>
-          <div class="row"><div class="k">Last Seen</div><div class="v">47.6062° N, 122.3321° W — Seattle, Washington</div></div>
-          <div class="row"><div class="k">Status</div><div class="v">ACTIVE — SDE Intern, Amazon Web Services<span class="tag-active">Live</span></div></div>
-        </div>
-      </div>
-
-      <figure class="photo">
-        <div class="frame">
-          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-label="Subject silhouette under surveillance crosshair">
-            <defs>
-              <radialGradient id="ph" cx="50%" cy="40%" r="75%">
-                <stop offset="0%" stop-color="#1d3a20"/><stop offset="100%" stop-color="#0a120a"/>
-              </radialGradient>
-            </defs>
-            <rect width="200" height="250" fill="url(#ph)"/>
-            <!-- silhouette -->
-            <circle cx="100" cy="96" r="34" fill="#050905"/>
-            <path d="M40 250 Q42 168 100 162 Q158 168 160 250 Z" fill="#050905"/>
-            <!-- crosshair -->
-            <g stroke="#52ff7a" stroke-width="1.1" opacity=".85">
-              <circle cx="100" cy="108" r="56" fill="none"/>
-              <circle cx="100" cy="108" r="22" fill="none" opacity=".7"/>
-              <line x1="100" y1="34" x2="100" y2="80"/><line x1="100" y1="136" x2="100" y2="182"/>
-              <line x1="26" y1="108" x2="72" y2="108"/><line x1="128" y1="108" x2="174" y2="108"/>
-            </g>
-            <g fill="#52ff7a" font-family="monospace" font-size="9" opacity=".9">
-              <text x="10" y="18">TGT-LOCK</text><text x="138" y="240">CAM-04</text>
-            </g>
-            <!-- scanlines -->
-            <g stroke="#000" stroke-width="1" opacity=".35">
-              <path d="M0 0 H200 M0 6 H200 M0 12 H200 M0 18 H200 M0 24 H200 M0 30 H200 M0 36 H200 M0 42 H200 M0 48 H200 M0 54 H200 M0 60 H200 M0 66 H200 M0 72 H200 M0 78 H200 M0 84 H200 M0 90 H200 M0 96 H200 M0 102 H200 M0 108 H200 M0 114 H200 M0 120 H200 M0 126 H200 M0 132 H200 M0 138 H200 M0 144 H200 M0 150 H200 M0 156 H200 M0 162 H200 M0 168 H200 M0 174 H200 M0 180 H200 M0 186 H200 M0 192 H200 M0 198 H200 M0 204 H200 M0 210 H200 M0 216 H200 M0 222 H200 M0 228 H200 M0 234 H200 M0 240 H200 M0 246 H200"/>
-            </g>
-          </svg>
-        </div>
-        <div class="tape tl"></div><div class="tape br"></div>
-        <figcaption>FIG. 1 — surveillance still, identity confirmed</figcaption>
-      </figure>
-    </header>
-
-    <!-- ====================== §01 PROFILE ====================== -->
-    <section class="profile rv" id="profile">
-      <div class="sec-head">
-        <span class="no">§01</span><h2>Subject Profile</h2>
-        <span class="form-no">Form WD-201-A</span>
-      </div>
-      <div class="morse">−· ·· −·−· −−− ·−·· ·− ···&nbsp;&nbsp;&nbsp;−−− ·−·· ·−·· ·· ···− ·· · ·−·</div>
-      <p>
-        Subject is a <span class="redact">systems engineer of unusual persistence</span>, raised across
-        <span class="redact">five countries on three continents</span> — United States, Croatia, China,
-        Singapore, Thailand — and travels on <span class="redact">two passports (US ∕ FR)</span>.
-        Builds <span class="redact">high-performance trading infrastructure</span>, custom game engines,
-        and FinTech simulations. Known to write
-        <span class="redact">Cython matching engines with sub-2µs latency</span> for recreation.
-      </p>
-      <p>
-        Currently embedded with <span class="redact">Amazon Web Services — Quick Connectors team</span>,
-        Seattle station, constructing a <span class="redact">Box ↔ Amazon Bedrock connector</span> with
-        <span class="redact">2LO authorization and ACL enforcement, realtime &amp; crawltime</span>.
-        Field reports confirm fluency from <span class="redact">C++ engine internals and GLSL shaders</span>
-        to React Native deployments, with prior research into
-        <span class="redact">large language model failure modes</span> at Handshake AI.
-      </p>
-      <p>
-        Subject graduates <span class="redact">one semester early — January 2027</span> and is considered
-        <span class="redact">extremely hireable</span>. Approach with offers.
-      </p>
-      <span class="declass-hint">⚠ Hover redactions to declassify</span>
-    </section>
-
-    <!-- ====================== §02 DEPLOYMENTS ====================== -->
-    <section class="rv" id="deployments">
-      <div class="sec-head">
-        <span class="no">§02</span><h2>Deployment Record</h2>
-        <span class="form-no">Form WD-214 · Radar Plot E-7</span>
-      </div>
-      <div class="morse">··· · ·−· ···− ·· −·−· ·&nbsp;&nbsp;&nbsp;·−· · −·−· −−− ·−· −··</div>
-
-      <div class="radar-wrap">
-        <div class="radar-station">
-          <div class="radar" aria-hidden="true">
-            <div class="rings"></div>
-            <div class="sweep"></div>
-            <div class="blip" style="left:24%;top:30%;--bd:.3s;"><span>SEATTLE — ACTIVE</span></div>
-            <div class="blip flip" style="left:62%;top:24%;--bd:.9s;"><span>NEW YORK</span></div>
-            <div class="blip flip" style="left:73%;top:46%;--bd:1.5s;"><span>CROATIA</span></div>
-            <div class="blip flip" style="left:66%;top:67%;--bd:2.1s;"><span>CHINA</span></div>
-            <div class="blip" style="left:46%;top:81%;--bd:2.7s;"><span>SINGAPORE</span></div>
-            <div class="blip" style="left:28%;top:62%;--bd:3.3s;"><span>BANGKOK</span></div>
-            <div class="scan"></div>
-            <div class="glass"></div>
-          </div>
-          <div class="radar-cap">Theater of operations — 5 countries inhabited · 3 continents · 2 passports</div>
-        </div>
-
-        <div class="deploy-log">
-          <div class="entry">
-            <div class="when">SUMMER<br>2026</div>
-            <div class="what">
-              <b>SDE Intern <span class="tag-active">Active Duty</span></b>
-              <i>Amazon Web Services · Quick Connectors Team · Seattle, WA</i>
-              <p>Building a Box ↔ Amazon Bedrock connector: 2LO authorization support and ACL enforcement at both realtime and crawltime.</p>
-            </div>
-          </div>
-          <div class="entry">
-            <div class="when">OCT 2025<br>— 2026</div>
-            <div class="what">
-              <b>AI Research Fellow</b>
-              <i>Handshake AI · Project SPECTRA · New York, NY</i>
-              <p>Evaluated production LLMs for enterprise clients; conducted error-mode analysis on frontier model behavior.</p>
-            </div>
-          </div>
-          <div class="entry">
-            <div class="when">MAY 2025<br>— AUG 2025</div>
-            <div class="what">
-              <b>SWE Intern — C#</b>
-              <i>Mayflower Worlds · Project BALLOON BATS · Raleigh, NC</i>
-              <p>Neutralized 50+ networking bugs, tripled product capacity, drove 195% revenue growth, cut frame costs 32%, doubled player retention.</p>
-            </div>
-          </div>
-          <div class="entry">
-            <div class="when">JUL 2022<br>— AUG 2022</div>
-            <div class="what">
-              <b>SWE Intern — Python</b>
-              <i>Thai Informatic Systems · Bangkok, Thailand</i>
-              <p>Deployed a customer chatbot and shipped a demand-forecasting web application. First overseas posting.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================== §03 OPERATIONS ====================== -->
-    <section class="rv" id="operations">
-      <div class="sec-head">
-        <span class="no">§03</span><h2>Operations Log</h2>
-        <span class="form-no">Mission Briefs · 7 Files Attached</span>
-      </div>
-      <div class="morse">−−− ·−·· ·−·· ·− −− ·−&nbsp;&nbsp;&nbsp;−− ·− ·−· −·− · −</div>
-
-      <div class="ops">
-        <article class="op wide rv" style="--tilt:-.6deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation · Newest File</small>ARCGTTG</h3>
-            <span class="stamp red status">Active</span>
-          </div>
-          <p>Codename decrypts to <em>"A Ridiculously Complicated Galactic Tile Tycoon Game."</em> A web-based galactic tile tycoon where the intentional complexity <strong>is</strong> the design doctrine. Resource chains, strategic tile management, incremental escalation. Subject describes it as "having fun." Analysts concur.</p>
-          <div class="gear"><span>JavaScript</span><span>CSS</span><span>HTML</span><span>Game Design</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso/ARCGTTG" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:-1.1deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>Ollama Market</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>High-frequency exchange simulator: a Cython matching engine clocking sub-2µs latency, with LLM agents trading on randomly generated news.</p>
-          <div class="gear"><span>Cython</span><span>Python</span><span>LLM Agents</span><span>FinTech</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso/Ollama-Market" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:1.3deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>Suspicious Farming</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>Custom-built C++ game engine with GLSL shader support, powering a 2D pixel platformer with fully original artwork.</p>
-          <div class="gear"><span>C++</span><span>GLSL</span><span>Raylib</span><span>Engine Dev</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:.9deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>PickMyBite</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>Restaurant reconnaissance app generating personalized taste heatmaps over the city grid. Full cloud deployment.</p>
-          <div class="gear"><span>React Native</span><span>Node.js</span><span>AWS Lambda</span><span>PostgreSQL</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:-1.4deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>Tomo Calendar</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>Local-only virtual companion and to-do list. No telemetry, no cloud — your schedule never leaves the device. OPSEC-approved.</p>
-          <div class="gear"><span>Expo</span><span>React Native</span><span>Local-First</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:1.1deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>Overwatch</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>Satellite imagery analysis: CNN classifies construction sites from orbital photography to estimate project timelines. Actual aerial recon.</p>
-          <div class="gear"><span>Python</span><span>CNN</span><span>Computer Vision</span><span>Bing Maps API</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso/Datathon" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-
-        <article class="op rv" style="--tilt:-.8deg;">
-          <div class="clip"></div>
-          <div class="op-head">
-            <h3><small>Operation</small>Lead Finder</h3>
-            <span class="stamp blue status">Complete</span>
-          </div>
-          <p>Automated field intelligence: sweeps Google Maps for business prospects and compiles target dossiers for outreach.</p>
-          <div class="gear"><span>Python</span><span>Playwright</span><span>BeautifulSoup 4</span></div>
-          <a class="oplink" href="https://github.com/23nicolaso" target="_blank" rel="noopener">Open Brief ⌖</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- ====================== §04 PROFICIENCY ====================== -->
-    <section class="rv" id="proficiency">
-      <div class="sec-head">
-        <span class="no">§04</span><h2>Proficiency Assessment</h2>
-        <span class="form-no">Form WD-872 · Armorer's Eval</span>
-      </div>
-      <div class="morse">·−·· −−− ·− −·· −−− ··− −</div>
-
-      <div class="skills">
-        <div class="skill rv"><span class="name">C++ / Engine Internals</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-        <div class="skill rv"><span class="name">Python / Cython</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-        <div class="skill rv"><span class="name">C# / Networked Games</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-        <div class="skill rv"><span class="name">TypeScript / JavaScript</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-        <div class="skill rv"><span class="name">High-Perf Systems</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></div>
-        <div class="skill rv"><span class="name">LLM Research & Eval</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-        <div class="skill rv"><span class="name">FinTech Simulation</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-        <div class="skill rv"><span class="name">React Native / Expo</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
-        <div class="skill rv"><span class="name">AWS / Cloud Connectors</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></div>
-        <div class="skills-foot">Rating scale per Field Manual FM-101: five pips denotes "deploy without supervision." Assessed under live-fire conditions (production).</div>
-      </div>
-
-      <aside class="annex rv">
-        <div class="annex-head">
-          <span>Annex A — Simulated Combat Record</span>
-          <span class="stamp olive" style="--r:5deg;font-size:12px;">Off-Duty</span>
-        </div>
-        <div class="annex-rows">
-          <div class="annex-row"><b>VALORANT</b><i>Tactical FPS · Riot Games</i><em>PLATINUM II — current</em></div>
-          <div class="annex-row"><b>MARVEL RIVALS</b><i>Hero Shooter · NetEase</i><em>GRANDMASTER — peak</em></div>
-        </div>
-        <p class="annex-note">Recreational engagements only; not counted toward service record. Reaction time nonetheless noted by assessors as "consistent with sub-2µs ambitions."</p>
-      </aside>
-    </section>
-
-    <!-- ====================== §05 COMMS ====================== -->
-    <section class="rv" id="comms">
-      <div class="sec-head">
-        <span class="no">§05</span><h2>Comms Channels</h2>
-        <span class="form-no">Signal Corps Directory</span>
-      </div>
-      <div class="morse">−·−· −−− −− −− ···&nbsp;&nbsp;&nbsp;−−− ·−−· · −·</div>
-
-      <div class="comms">
-        <a class="freq" href="https://github.com/23nicolaso" target="_blank" rel="noopener">
-          <div class="ch">Channel 01 · Source Code</div>
-          <div class="id">GitHub</div>
-          <div class="hz">github.com/23nicolaso</div>
-        </a>
-        <a class="freq" href="https://www.linkedin.com/in/nicolas-ollivier" target="_blank" rel="noopener">
-          <div class="ch">Channel 02 · Official Record</div>
-          <div class="id">LinkedIn</div>
-          <div class="hz">in/nicolas-ollivier</div>
-        </a>
-        <a class="freq" href="https://nicolasollivier.dev" target="_blank" rel="noopener">
-          <div class="ch">Channel 03 · Home Base</div>
-          <div class="id">Website</div>
-          <div class="hz">nicolasollivier.dev</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ====================== FOOTER ====================== -->
-    <footer class="dossier-foot">
-      <div class="barcode" aria-hidden="true">
-        <i style="--w:3px"></i><i></i><i style="--w:5px"></i><i></i><i style="--w:2px"></i><i style="--w:4px"></i><i></i><i style="--w:6px"></i><i style="--w:2px"></i><i></i><i style="--w:3px"></i><i style="--w:5px"></i><i></i><i style="--w:2px"></i><i style="--w:4px"></i><i style="--w:3px"></i><i></i><i style="--w:5px"></i><i style="--w:2px"></i><i></i><i style="--w:4px"></i><i style="--w:6px"></i><i></i><i style="--w:3px"></i>
-      </div>
-      <div class="foot-meta">
-        File 23-NO-2027 · Page 1 of 1 · Reproduction Prohibited<br>
-        <b>If found, return to nearest recruiter.</b> Filed 10 JUN 2026, Seattle WA.
-      </div>
-    </footer>
-
   </div>
+
+  <div class="sign">
+    <h1>Nicolas Ollivier</h1>
+    <p class="tagline">Software engineer · CS @ <b>NYU '27</b> · New York, NY</p>
+    <p class="tagline">Building games, markets &amp; cozy little apps.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://github.com/23nicolaso">GitHub</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/nicolas-ollivier">LinkedIn</a>
+      <a class="btn alt" href="mailto:no2172@nyu.edu">Email me</a>
+    </div>
+  </div>
+
+  <div class="farm" aria-hidden="true">
+    <div class="crops">
+      <svg class="crop" width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-a"/></svg>
+      <svg class="crop" width="60" height="60" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-b"/></svg>
+      <svg class="crop" width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-c"/></svg>
+      <svg class="crop" width="52" height="52" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-b"/></svg>
+      <svg class="crop" width="58" height="58" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-a"/></svg>
+      <svg class="crop" width="54" height="54" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-crop-c"/></svg>
+    </div>
+    <svg class="junimo" width="52" height="52" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-junimo"/></svg>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">▼ see more ▼</div>
+</header>
+
+<main>
+
+  <section id="about" aria-label="About">
+    <div class="banner">
+      <h2>About Me</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="panel about">
+      <div class="portrait">
+        <svg width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Pixel portrait">
+          <rect x="0" y="0" width="16" height="16" fill="var(--sky-bot)"/>
+          <rect x="4" y="2" width="8" height="3" fill="#5c3317"/>
+          <rect x="3" y="3" width="10" height="2" fill="#5c3317"/>
+          <rect x="4" y="4" width="8" height="6" fill="#f2c79a"/>
+          <rect x="5" y="6" width="2" height="2" fill="#2b1a0e"/>
+          <rect x="9" y="6" width="2" height="2" fill="#2b1a0e"/>
+          <rect x="7" y="9" width="2" height="1" fill="#c98a6b"/>
+          <rect x="3" y="11" width="10" height="5" fill="#3b6ea5"/>
+          <rect x="6" y="11" width="4" height="5" fill="#e4534b"/>
+        </svg>
+      </div>
+      <div>
+        <p>Hi, I'm Nicolas — a dual US-French citizen studying <strong>Computer Science with a Finance minor at NYU</strong> (class of 2027, Dean's List). This past summer I interned at <strong>Amazon Web Services</strong> in Seattle, where I helped ship an AI data connector all the way to General Availability on Bedrock.</p>
+        <p>I like building things that feel alive: custom game engines, high-frequency trading simulators, and friendly little mobile apps. Off the clock, you'll find me designing gameplay loops or squeezing microseconds out of an order book.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-label="Experience">
+    <div class="banner">
+      <h2>Experience</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="panel">
+
+      <article class="quest">
+        <div class="quest-head">
+          <svg width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-scroll"/></svg>
+          <h3>SDE Intern · Amazon Web Services</h3>
+          <span class="where">Seattle, WA · Jun – Aug 2026</span>
+          <span class="stamp">★ quest complete</span>
+        </div>
+        <ul>
+          <li>Led design and implementation of the access configuration layer and 2LO authentication for an AI data connector, in Java and TypeScript.</li>
+          <li>Drove the connector from dev to <strong>General Availability on AWS Bedrock</strong>, working with senior and security engineers through code and design reviews.</li>
+          <li>Built unit and integration test suites across access config, crawling workflows, and end-to-end behavior — raising coverage to 95%.</li>
+          <li>Instrumented the service with CloudWatch dashboards, structured logging, and alarms.</li>
+        </ul>
+      </article>
+
+      <article class="quest">
+        <div class="quest-head">
+          <svg width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-scroll"/></svg>
+          <h3>AI Research Fellow · Handshake AI</h3>
+          <span class="where">New York, NY · Oct 2025 – May 2026</span>
+          <span class="stamp">★ quest complete</span>
+        </div>
+        <ul>
+          <li>Evaluated image-generation outputs to improve model quality and alignment on Project Spectra.</li>
+          <li>Promoted to reviewer, enforcing labeling standards across distributed contributors.</li>
+          <li>Designed edge-case prompts to stress-test new models and surface failure modes.</li>
+        </ul>
+      </article>
+
+      <article class="quest">
+        <div class="quest-head">
+          <svg width="30" height="30" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-scroll"/></svg>
+          <h3>SWE Intern · Mayflower Worlds</h3>
+          <span class="where">Raleigh, NC · May – Aug 2025</span>
+          <span class="stamp">★ quest complete</span>
+        </div>
+        <ul>
+          <li>Migrated the store backend to PostgreSQL, unlocking scalable inventory and a <strong>195% increase in ARPPU</strong>.</li>
+          <li>Built a React + Node dashboard giving the founders insight into spending and top products.</li>
+          <li>Led development of 30+ store products that drove <strong>60% of company revenue</strong> (Jun–Jul).</li>
+          <li>Designed gameplay loops and incentive structures for 10,000+ players — <strong>2× player retention</strong>.</li>
+          <li>Fixed 50+ multiplayer state-consistency bugs; occlusion culling and lightmap baking lifted FPS by 32%.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="projects" aria-label="Projects">
+    <div class="banner">
+      <h2>Projects</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="bin-grid">
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#4e8bb5" aria-hidden="true"><use href="#px-gem"/></svg></span>
+          <h3>Ollama Market</h3>
+        </div>
+        <p>A living stock-market simulation where LLM agents trade on randomly generated news. The Cython matching engine clears orders in <b>2&nbsp;µs on average</b>, with real-time text-to-speech commentary from Kokoro-82M.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Cython</span><span class="tag">Ollama</span></div>
+        <span class="sold"><a class="item-link" href="https://github.com/23nicolaso/Ollama-Market">view on GitHub →</a></span>
+      </article>
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#63c74d" aria-hidden="true"><use href="#px-potion"/></svg></span>
+          <h3>Tomo Calendar</h3>
+        </div>
+        <p>A cozy productivity app for daily planning and habit tracking, with natural-language task entry shaped by research into real users' pain points. Prototyped fast with AI-assisted workflows and prepared for the App&nbsp;Store.</p>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span></div>
+        <span class="sold">App Store bound</span>
+      </article>
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#e07b28" aria-hidden="true"><use href="#px-potion"/></svg></span>
+          <h3>Pick My Bite</h3>
+        </div>
+        <p>A restaurant-discovery app for the indecisive. Full-stack React Native with a serverless Node.js backend on AWS Lambda, plus location-based caching in PostgreSQL to keep Google API costs down.</p>
+        <div class="tags"><span class="tag">React Native</span><span class="tag">AWS Lambda</span><span class="tag">PostgreSQL</span></div>
+      </article>
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#c23b2e" aria-hidden="true"><use href="#px-book"/></svg></span>
+          <h3>Rise of the AI</h3>
+        </div>
+        <p>A 2D pixel platformer running on a game engine written from scratch in C++ — rendering, physics, and all. Naturally, this whole site is an homage to games like it.</p>
+        <div class="tags"><span class="tag">C++</span><span class="tag">Custom engine</span></div>
+        <span class="sold"><a class="item-link" href="https://github.com/23nicolaso/RiseOfTheAI">view on GitHub →</a></span>
+      </article>
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#b06ad9" aria-hidden="true"><use href="#px-gem"/></svg></span>
+          <h3>GachaClicker</h3>
+        </div>
+        <p>A cookie-clicker-style incremental game with gacha mechanics layered on top. Dangerous amounts of number-go-up.</p>
+        <div class="tags"><span class="tag">TypeScript</span></div>
+        <span class="sold"><a class="item-link" href="https://github.com/23nicolaso/GachaClicker">view on GitHub →</a></span>
+      </article>
+
+      <article class="item-card">
+        <div class="item-top">
+          <span class="item-icon"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#2f7a30" aria-hidden="true"><use href="#px-book"/></svg></span>
+          <h3>Overwatch</h3>
+        </div>
+        <p>A datathon project: a CNN that spots construction sites in Bing satellite imagery — teaching a computer to scout land like a farmer.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">CNN</span></div>
+        <span class="sold"><a class="item-link" href="https://github.com/23nicolaso/Datathon">view on GitHub →</a></span>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills">
+    <div class="banner">
+      <h2>Skills</h2>
+      <div class="rule"></div>
+      <span class="eyebrow">hover an item</span>
+    </div>
+    <div class="panel">
+      <div class="inv">
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#3b6ea5" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">Python</span><span class="tip" role="tooltip"><b>Python · Lv. 10</b>Trading sims, ML pipelines, and Cython when microseconds matter.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#4e8bb5" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">C++</span><span class="tip" role="tooltip"><b>C++ · Lv. 9</b>Custom game engines, rendering, and physics from scratch.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#f7c948" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">JavaScript</span><span class="tip" role="tooltip"><b>JavaScript · Lv. 9</b>Node backends, React frontends, and browser games.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#c23b2e" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">Java</span><span class="tip" role="tooltip"><b>Java · Lv. 8</b>Production services at AWS — auth layers and connectors.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#b06ad9" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">C#</span><span class="tip" role="tooltip"><b>C# · Lv. 7</b>Game scripting and tooling.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#2f7a30" aria-hidden="true"><use href="#px-gem"/></svg><span class="label">SQL</span><span class="tip" role="tooltip"><b>SQL · Lv. 8</b>PostgreSQL schemas, migrations, and query tuning.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#5cb8f2" aria-hidden="true"><use href="#px-potion"/></svg><span class="label">React&nbsp;Native</span><span class="tip" role="tooltip"><b>React Native · Lv. 8</b>Two shipped-quality mobile apps with Expo.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#e07b28" aria-hidden="true"><use href="#px-potion"/></svg><span class="label">AWS</span><span class="tip" role="tooltip"><b>AWS · Lv. 8</b>Bedrock, Lambda, CloudWatch — shipped to GA in production.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#33689c" aria-hidden="true"><use href="#px-potion"/></svg><span class="label">PostgreSQL</span><span class="tip" role="tooltip"><b>PostgreSQL · Lv. 8</b>Backends, caching layers, and analytics stores.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#63c74d" aria-hidden="true"><use href="#px-book"/></svg><span class="label">Flask</span><span class="tip" role="tooltip"><b>Flask · Lv. 7</b>APIs and full-stack simulations.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#4e8bb5" aria-hidden="true"><use href="#px-book"/></svg><span class="label">Docker</span><span class="tip" role="tooltip"><b>Docker · Lv. 7</b>Containerized dev and deploys.</span></div>
+        <div class="slot" tabindex="0"><svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" style="--item:#8f5a24" aria-hidden="true"><use href="#px-book"/></svg><span class="label">Git</span><span class="tip" role="tooltip"><b>Git · Lv. 9</b>Branches, reviews, and the occasional heroic rebase.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-label="Education">
+    <div class="banner">
+      <h2>Education</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="panel bundle">
+      <svg width="72" height="72" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-star"/></svg>
+      <div class="bundle-text">
+        <h3>New York University</h3>
+        <p>B.S. in Computer Science, minor in Finance</p>
+        <p class="meta">New York, NY · September 2023 – May 2027</p>
+        <div class="hearts" aria-label="GPA 3.58 out of 4.00, Dean's List 2024 to 2026">
+          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-heart"/></svg>
+          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-heart"/></svg>
+          <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-heart"/></svg>
+          <span>GPA 3.58 / 4.00 · Dean's List '24–'26</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <div class="banner">
+      <h2>Contact</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="panel letter">
+      <svg class="seal" width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><use href="#px-heart"/></svg>
+      <p>Thanks for stopping by!</p>
+      <p>If you'd like to build something together — or just talk games, markets, or engines — reach out anytime. I read every message.</p>
+      <p class="sig">— Nicolas</p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:no2172@nyu.edu">no2172@nyu.edu</a>
+        <a class="btn alt" href="https://github.com/23nicolaso">GitHub</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/nicolas-ollivier">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<script>
-/* ---- typewriter role line ---- */
-(function(){
-  const lines=["Software Engineer","Systems Architect","SDE Intern — Amazon (AWS)","FinTech Simulationist","LLM Researcher — NYU Tandon"];
-  const el=document.getElementById('typed');
-  let li=0,ci=0,del=false;
-  function tick(){
-    const line=lines[li];
-    el.textContent=line.slice(0,ci);
-    if(!del){
-      if(ci++<line.length){setTimeout(tick,62);}
-      else{del=true;setTimeout(tick,2100);}
-    }else{
-      if(ci-->0){setTimeout(tick,26);}
-      else{del=false;li=(li+1)%lines.length;setTimeout(tick,420);}
-    }
-  }
-  setTimeout(tick,900);
-})();
+<footer>
+  <div class="mini-junimos" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-junimo"/></svg>
+    <svg width="28" height="28" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-junimo"/></svg>
+    <svg width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-junimo"/></svg>
+  </div>
+  <p>© 2026 Nicolas Ollivier · handcrafted pixel by pixel · <a href="https://github.com/23nicolaso">github.com/23nicolaso</a></p>
+</footer>
 
-/* ---- scroll reveals ---- */
-(function(){
-  const io=new IntersectionObserver(entries=>{
-    for(const e of entries){
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    }
-  },{threshold:.18,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-})();
+<script>
+  const body = document.body;
+  const monthSeason = ['winter','winter','spring','spring','spring','summer','summer','summer','fall','fall','fall','winter'];
+  const now = new Date();
+  setSeason(monthSeason[now.getMonth()]);
+
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  document.getElementById('hud-date').textContent = days[now.getDay()] + '. ' + now.getDate();
+
+  document.querySelectorAll('[data-set-season]').forEach(btn => {
+    btn.addEventListener('click', () => setSeason(btn.dataset.setSeason));
+  });
+
+  function setSeason(season){
+    body.dataset.season = season;
+    document.querySelectorAll('[data-set-season]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.setSeason === season));
+    });
+  }
 </script>
 </body>
 </html>
