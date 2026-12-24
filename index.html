@@ -32,22 +32,22 @@
     }
     setSeason(['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][new Date().getMonth()]);
   </script>
-  <nav aria-label="Main navigation"><a class="wide" href="flying-pig/" data-play>Play</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Say hello</a></nav>
+  <nav aria-label="Main navigation"><a class="wide" href="flying-pig/" data-play="Flying Pig">Play</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Say hello</a></nav>
   <div class="hello">
     <h1>Nicolas Ollivier</h1>
     <p>Software engineer in New York. CS @ NYU ’27 and occasional bug farmer, building games, markets &amp; cozy little apps.</p>
     <div class="acts">
-      <a class="btn gold" href="flying-pig/" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play Flying Pig</a>
+      <a class="btn gold" href="flying-pig/" data-play="Flying Pig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play Flying Pig</a>
       <a class="btn" href="#projects">See projects</a>
     </div>
   </div>
-  <a class="flight" href="flying-pig/" data-play tabindex="-1" aria-hidden="true">
+  <a class="flight" href="flying-pig/" data-play="Flying Pig" tabindex="-1" aria-hidden="true">
     <img class="wolf" src="art/wolf.webp" width="420" height="518" alt="">
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="art/pig-still.webp"><img class="pig" src="art/pig.webp" width="680" height="416" alt=""></picture>
   </a>
   <div class="seasons" role="group" aria-label="Season"><button type="button" data-season="spring" aria-pressed="false" title="Spring"><img src="art/spring-thumb.webp" width="44" height="44" alt="Spring"></button><button type="button" data-season="summer" aria-pressed="false" title="Summer"><img src="art/summer-thumb.webp" width="44" height="44" alt="Summer"></button><button type="button" data-season="fall" aria-pressed="false" title="Fall"><img src="art/fall-thumb.webp" width="44" height="44" alt="Fall"></button><button type="button" data-season="winter" aria-pressed="false" title="Winter"><img src="art/winter-thumb.webp" width="44" height="44" alt="Winter"></button></div>
   <div id="stage" hidden>
-    <div class="bar"><b>Flying Pig</b><a href="flying-pig/">Full page</a><button type="button" id="quit">Close game</button></div>
+    <div class="bar"><b>Flying Pig</b><a href="flying-pig/">Full page</a><button type="button" id="quit">Close</button></div>
     <p class="wait">Loading Flying Pig</p>
   </div>
 </header>
@@ -94,10 +94,24 @@
   <div class="wrap">
     <h2>Projects</h2>
     <article class="star">
-      <a href="flying-pig/" data-play tabindex="-1" aria-hidden="true"><img src="art/play.webp" width="1600" height="900" loading="lazy" alt=""></a>
-      <div><h3>Flying Pig</h3><p>An endless 3D arcade game that runs in the browser. Steer a winged pig through nine worlds, boost straight through planes, and stay ahead of the wolf.</p><p><strong>A</strong> and <strong>D</strong> steer, <strong>W</strong> boosts. On a phone, hold a side to steer and press the big button to boost.</p><p class="tech">JavaScript, three.js, WebGL</p><a class="btn gold" href="flying-pig/" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a></div>
+      <a href="flying-pig/" data-play="Flying Pig" tabindex="-1" aria-hidden="true"><img src="art/play.webp" width="1600" height="900" loading="lazy" alt=""></a>
+      <div><h3>Flying Pig</h3><p>An endless 3D arcade game that runs in the browser. Steer a winged pig through nine worlds, boost straight through planes, and stay ahead of the wolf.</p><p><strong>A</strong> and <strong>D</strong> steer, <strong>W</strong> boosts. On a phone, hold a side to steer and press the big button to boost.</p><p class="tech">JavaScript, three.js, WebGL</p><a class="btn gold" href="flying-pig/" data-play="Flying Pig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a></div>
     </article>
+    <div class="grid pair">
+      <article>
+        <a href="roboclone/" data-play="Roboclone" tabindex="-1" aria-hidden="true"><img src="art/robo.webp" width="960" height="720" loading="lazy" alt=""></a>
+        <div><h3>Roboclone</h3><p>Build a robot block by block, then drive it into battle.</p><p>Needs a keyboard and mouse. The game shows you the controls when it opens.</p><p class="tech">JavaScript, WebGL2, custom renderer</p><div class="acts"><a class="btn gold" href="roboclone/" data-play="Roboclone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a></div></div>
+      </article>
+      <article>
+        <a href="gacha-clicker/" data-play="GachaClicker" tabindex="-1" aria-hidden="true"><img src="art/gacha.webp" width="960" height="720" loading="lazy" alt=""></a>
+        <div><h3>GachaClicker</h3><p>Cookie Clicker if it had gacha style rolls...</p><p>Click the cookie, roll for cards in the shop, then drag your cards into the top row. On a phone, hold a card for a moment before you drag it.</p><p class="tech">TypeScript, React</p><div class="acts"><a class="btn gold" href="gacha-clicker/" data-play="GachaClicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a><a href="https://github.com/23nicolaso/GachaClicker">View on GitHub</a></div></div>
+      </article>
+    </div>
     <div class="grid">
+      <article>
+        <img src="art/resonance.webp" width="960" height="720" loading="lazy" alt="Seven colored orbs sending waves into one glowing light">
+        <div><h3>Resonance</h3><p>Stuck on a choice? A minimalist, cosmic random decision generator, where seven frequencies meet in one light.</p><p class="tech">JavaScript, HTML canvas</p><a href="https://www.nicolasollivier.dev/resonance/">Open Resonance</a></div>
+      </article>
       <article>
         <img src="art/market.webp" width="960" height="720" loading="lazy" alt="Two toy llamas trading over a newspaper in front of a candlestick chart">
         <div><h3>Ollama Market</h3><p>LLM agents trade fake news in a fake world. With a Cython matching engine that clears orders in <strong>2 µs</strong>.</p><p class="tech">Python, Flask, Cython, Ollama</p><a href="https://github.com/23nicolaso/Ollama-Market">View on GitHub</a></div>
@@ -113,10 +127,6 @@
       <article>
         <img src="art/rise.webp" width="960" height="720" loading="lazy" alt="A toy robot hopping across platforms towards a flag">
         <div><h3>Rise of the AI</h3><p>A pixel platformer on my own C++ engine. Rendering, physics, art and gameplay from scratch.</p><p class="tech">C++, custom engine</p><a href="https://github.com/23nicolaso/RiseOfTheAI">View on GitHub</a></div>
-      </article>
-      <article>
-        <img src="art/gacha.webp" width="960" height="720" loading="lazy" alt="A giant cookie next to a gacha capsule machine">
-        <div><h3>GachaClicker</h3><p>Cookie Clicker if it had gacha style rolls...</p><p class="tech">TypeScript</p><a href="https://github.com/23nicolaso/GachaClicker">View on GitHub</a></div>
       </article>
       <article>
         <img src="art/sites.webp" width="960" height="720" loading="lazy" alt="A toy town seen from above with its construction sites boxed in red">
@@ -153,7 +163,7 @@
       <p>B.S. in Computer Science, minor in Finance</p>
       <p>New York, NY. September 2023 – January 2027, graduating early.</p>
     </div>
-    <dl><div><dt>GPA out of 4.00</dt><dd>3.58</dd></div><div><dt>Dean’s List</dt><dd>’24–’26</dd></div></dl>
+    <dl><div><dt>GPA out of 4.00</dt><dd>3.64</dd></div><div><dt>Dean’s List</dt><dd>’24–’26</dd></div></dl>
   </div>
 </section>
 </main>

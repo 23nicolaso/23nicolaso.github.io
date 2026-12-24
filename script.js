@@ -5,7 +5,7 @@ for (const b of seasons) {
   b.onclick = () => setSeason(b.dataset.season);
 }
 
-// Flying Pig opens in the first screen. On phones, and when someone asks for a new tab, the links simply go to /flying-pig/.
+// Games open in the first screen: data-play holds the name and href the page. On phones, and when someone asks for a new tab, the links simply go to that page.
 const header = document.getElementById('top'), stage = document.getElementById('stage');
 const phone = matchMedia('(hover: none) and (pointer: coarse), (max-width: 760px)');
 let opener;
@@ -14,11 +14,15 @@ function play(e) {
   if (phone.matches || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   opener = e.currentTarget;
+  const url = opener.getAttribute('href'), name = opener.dataset.play;
+  stage.querySelector('b').textContent = name;
+  stage.querySelector('.bar a').href = url;
+  stage.querySelector('.wait').textContent = 'Loading ' + name;
   scrollTo({ top: 0, behavior: 'instant' });
   if (!stage.querySelector('iframe')) {
     const game = document.createElement('iframe');
-    game.src = 'flying-pig/';
-    game.title = 'Flying Pig';
+    game.src = url;
+    game.title = name;
     game.allow = 'autoplay; fullscreen';
     game.onload = () => game.contentWindow.focus(); // so the keys work straight away
     stage.append(game);
@@ -34,7 +38,7 @@ function quit() {
   opener?.focus({ preventScroll: true });
 }
 
-// Fetch the biggest game files as soon as a play button is pointed at or touched, so the game opens faster.
+// Fetch the biggest Flying Pig files as soon as a play button is pointed at or touched, so the game opens faster.
 function warm() {
   if (warm.done) return;
   warm.done = true;
@@ -48,6 +52,6 @@ function warm() {
 
 for (const a of document.querySelectorAll('[data-play]')) {
   a.addEventListener('click', play);
-  a.addEventListener('pointerenter', warm);
+  if (a.dataset.play === 'Flying Pig') a.addEventListener('pointerenter', warm);
 }
 document.getElementById('quit').onclick = quit;

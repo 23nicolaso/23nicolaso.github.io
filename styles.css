@@ -93,7 +93,7 @@ h1 { font-size: clamp(56px, 8.6vw, 124px); line-height: .92; color: #fff; -webki
 #projects article { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #fff }
 #projects article > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px 24px }
 .tech { font-size: 15px; font-weight: 600; color: #75559a }
-#projects article:not(.star) div > a { margin-top: auto; padding-top: 6px; font-weight: 800 }
+#projects article:not(.star) > div > a { margin-top: auto; padding-top: 6px; font-weight: 800 }
 #projects .star { flex-direction: row; margin-bottom: 26px }
 .star > a { flex: 1.75 }
 .star > a img { width: 100%; height: 100%; object-fit: cover }
@@ -101,6 +101,11 @@ h1 { font-size: clamp(56px, 8.6vw, 124px); line-height: .92; color: #fff; -webki
 .star h3 { font-size: clamp(32px, 4vw, 46px) }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
 .grid img { width: 100% }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 26px }
+.pair img { display: block; aspect-ratio: 16 / 10; object-fit: cover }
+.pair h3 { font-size: 30px }
+.pair .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; padding-top: 10px }
+.pair .acts > a:not(.btn) { font-weight: 800 }
 
 /* inventory and education */
 #skills { background: var(--pink); padding-block: clamp(48px, 7vw, 80px) }
@@ -127,7 +132,7 @@ h1 { font-size: clamp(56px, 8.6vw, 124px); line-height: .92; color: #fff; -webki
   #about .wrap { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 640px) {
-  .grid { grid-template-columns: minmax(0, 1fr) }
+  .grid, .pair { grid-template-columns: minmax(0, 1fr) }
   #skills dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px }
   .jobs > li { grid-template-columns: minmax(0, 1fr); padding-left: 38px }
   .pass { grid-template-columns: minmax(0, 1fr); rotate: none }
