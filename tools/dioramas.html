@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Project dioramas</title>
-<!-- Draws the small 3D scenes on the project cards. Open with ?s=market (tomo, bite, rise, gacha, sites) and save the canvas as art/<name>.webp. -->
+<!-- Draws the small 3D scenes on the project cards. Open with ?s=market (tomo, bite, rise, gacha, sites, resonance) and save the canvas as art/<name>.webp. -->
 <style>body{margin:0}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"../flying-pig/vendor/three.module.min.js"}}</script>
 <script type="module">
@@ -68,6 +68,17 @@ const scenes = {
     for (const [x, z, w, h, d, c] of [[2.2, -2.8, 1.3, 2.2, 1.3, '#8ed1fc'], [4.1, -2.8, 1.2, 1.4, 1.4, '#fff3dc'], [3.2, -1.1, 1.8, .9, .9, '#c3a6f5'], [-4.1, 2.9, 1.4, 1.1, 1.2, '#ff9dba'], [-2, 3, 1.2, 1.8, 1.2, '#fff3dc']]) { box(w, h, d, c, x, .5 + h / 2, z); box(w + .15, .16, d + .15, PLUM, x, .55 + h, z) }
     for (const [x, z] of [[-3, 1.6], [-.9, 1.7], [1.3, -4], [4.8, -.9], [-.8, 3.9], [1.3, 1.6]]) { cyl(.07, .07, .4, '#8b5a3c', x, .7, z); put(new T.IcosahedronGeometry(.36, 1), '#2f9e5b', x, 1.1, z) }
     const glow = new T.MeshBasicMaterial({ color: '#ff1f5a' }), mark = (x, z, w, d, y) => { for (const a of [-1, 1]) for (const b of [-1, 1]) { box(.9, .13, .13, '', x + a * (w / 2 - .45), y, z + b * d / 2, { mat: glow, cast: false }); box(.13, .13, .9, '', x + a * w / 2, y, z + b * (d / 2 - .45), { mat: glow, cast: false }) } }; mark(-2.7, -2, 4.5, 3.6, .62); mark(3.1, 2.7, 3.9, 2.8, .62);
+  },
+  resonance() { // seven frequencies sending waves into one light
+    view('#2b2358', [0, 11.5, 15.5], [0, .55, 0]);
+    const lit = (c, k = .55) => ({ mat: new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: .5 }) });
+    cyl(5.5, 5.7, .4, '#3d3278', 0, .2, 0, { n: 80 }); for (const r of [1.7, 2.9]) put(new T.TorusGeometry(r, .035, 10, 90), '', 0, .42, 0, { rx: PI / 2, cast: false, ...lit('#8f80d8', .3) });
+    ['#73e4bd', '#85b6ff', '#70dfec', '#df8cff', '#efce87', '#ff9cae', '#b6a5ff'].forEach((c, i) => {
+      const g = group(0, .4, 0, i / 7 * PI * 2 + .22), k = { in: g }, pts = []; cyl(.62, .74, .3, '#54469c', 0, .15, 4.4, k); ball(.58, '', 0, .85, 4.4, { in: g, ...lit(c, .35) });
+      for (let j = 0; j <= 60; j++) { const u = j / 60; pts.push(new T.Vector3(0, .85 + Math.sin(u * PI * (4 + i % 3 * 2)) * .42 * Math.sin(u * PI), 3.9 - u * 3.2)) }
+      put(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 120, .085, 10), '', 0, 0, 0, { in: g, ...lit(c) });
+    });
+    cyl(.75, .95, .35, '#54469c', 0, .55, 0); ball(.85, '', 0, 1.45, 0, lit('#fff6dc', .8)); for (const [r, o] of [[1.05, .22], [1.35, .1]]) put(new T.SphereGeometry(r, 32, 24), '', 0, 1.45, 0, { cast: false, mat: new T.MeshBasicMaterial({ color: '#ffe9b0', transparent: true, opacity: o, depthWrite: false }) });
   },
 };
 scenes[new URLSearchParams(location.search).get('s') || 'market'](); R.render(S, cam); window.ready = 1;
