@@ -32,7 +32,7 @@
     }
     setSeason(['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][new Date().getMonth()]);
   </script>
-  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Say hello</a></nav>
+  <nav aria-label="Main navigation"><a class="wide" href="flying-pig/" data-play>Play</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Say hello</a></nav>
   <div class="hello">
     <h1>Nicolas Ollivier</h1>
     <p>Software engineer in New York. CS @ NYU ’27 and occasional bug farmer, building games, markets &amp; cozy little apps.</p>
@@ -41,13 +41,14 @@
       <a class="btn" href="#projects">See projects</a>
     </div>
   </div>
-  <div class="flight" aria-hidden="true">
+  <a class="flight" href="flying-pig/" data-play tabindex="-1" aria-hidden="true">
     <img class="wolf" src="art/wolf.webp" width="420" height="518" alt="">
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="art/pig-still.webp"><img class="pig" src="art/pig.webp" width="680" height="416" alt=""></picture>
-  </div>
+  </a>
   <div class="seasons" role="group" aria-label="Season"><button type="button" data-season="spring" aria-pressed="false" title="Spring"><img src="art/spring-thumb.webp" width="44" height="44" alt="Spring"></button><button type="button" data-season="summer" aria-pressed="false" title="Summer"><img src="art/summer-thumb.webp" width="44" height="44" alt="Summer"></button><button type="button" data-season="fall" aria-pressed="false" title="Fall"><img src="art/fall-thumb.webp" width="44" height="44" alt="Fall"></button><button type="button" data-season="winter" aria-pressed="false" title="Winter"><img src="art/winter-thumb.webp" width="44" height="44" alt="Winter"></button></div>
   <div id="stage" hidden>
     <div class="bar"><b>Flying Pig</b><a href="flying-pig/">Full page</a><button type="button" id="quit">Close game</button></div>
+    <p class="wait">Loading Flying Pig</p>
   </div>
 </header>
 
@@ -94,7 +95,7 @@
     <h2>Projects</h2>
     <article class="star">
       <a href="flying-pig/" data-play tabindex="-1" aria-hidden="true"><img src="art/play.webp" width="1600" height="900" loading="lazy" alt=""></a>
-      <div><h3>Flying Pig</h3><p>An endless 3D arcade game that runs in the browser. Steer a winged pig through nine worlds, boost straight through planes, and stay ahead of the wolf.</p><p class="tech">JavaScript, three.js, WebGL</p><a class="btn gold" href="flying-pig/" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a></div>
+      <div><h3>Flying Pig</h3><p>An endless 3D arcade game that runs in the browser. Steer a winged pig through nine worlds, boost straight through planes, and stay ahead of the wolf.</p><p><strong>A</strong> and <strong>D</strong> steer, <strong>W</strong> boosts. On a phone, hold a side to steer and press the big button to boost.</p><p class="tech">JavaScript, three.js, WebGL</p><a class="btn gold" href="flying-pig/" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19L22 12z"/></svg>Play it here</a></div>
     </article>
     <div class="grid">
       <article>

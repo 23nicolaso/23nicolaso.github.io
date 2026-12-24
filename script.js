@@ -34,5 +34,20 @@ function quit() {
   opener?.focus({ preventScroll: true });
 }
 
-for (const a of document.querySelectorAll('[data-play]')) a.addEventListener('click', play);
+// Fetch the biggest game files as soon as a play button is pointed at or touched, so the game opens faster.
+function warm() {
+  if (warm.done) return;
+  warm.done = true;
+  for (const f of ['vendor/three.module.min.js', 'vendor/three.core.min.js', 'models.js', 'game.js']) {
+    const l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = 'flying-pig/' + f;
+    document.head.append(l);
+  }
+}
+
+for (const a of document.querySelectorAll('[data-play]')) {
+  a.addEventListener('click', play);
+  a.addEventListener('pointerenter', warm);
+}
 document.getElementById('quit').onclick = quit;
