@@ -23,8 +23,10 @@ ul, ol { list-style: none; padding: 0 }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 18px; font: 20px/1 var(--title); text-decoration: none; color: var(--plum); background: #fff; box-shadow: 0 6px 0 #c9b6e4, 0 6px 0 3px var(--plum), 0 0 0 3px var(--plum); transition: transform .1s, box-shadow .1s }
 .btn svg { width: 20px; fill: currentColor }
 .btn.gold { background: linear-gradient(#ffdc6b, #ffb52e); box-shadow: 0 6px 0 #d9860f, 0 6px 0 3px var(--plum), 0 0 0 3px var(--plum) }
+.btn.red { color: #fff; background: linear-gradient(#f0604f, #cf3b4a); box-shadow: 0 6px 0 #8f2338, 0 6px 0 3px var(--plum), 0 0 0 3px var(--plum) }
 .btn:hover { transform: translateY(-2px) }
 .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #d9860f, 0 1px 0 3px var(--plum), 0 0 0 3px var(--plum) }
+.btn.red:active { box-shadow: 0 1px 0 #8f2338, 0 1px 0 3px var(--plum), 0 0 0 3px var(--plum) }
 .acts { display: flex; flex-wrap: wrap; gap: 20px }
 
 /* first screen */
@@ -36,6 +38,7 @@ nav a { padding: 10px 0; font-weight: 800; text-decoration: none }
 nav a:hover { text-decoration: underline }
 .hello { position: absolute; left: max(5vw, 50vw - 600px); top: 50%; translate: 0 -50%; width: min(560px, 46vw) }
 h1 { font-size: clamp(56px, 8.6vw, 124px); line-height: .92; color: #fff; -webkit-text-stroke: .1em var(--plum); paint-order: stroke fill; filter: drop-shadow(0 .055em 0 var(--plum)); margin-left: .04em }
+.hello .acts { row-gap: 26px }
 .hello p { margin: 26px 0 30px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; font-weight: 600; max-width: 30em }
 .flight { position: absolute; right: 3vw; top: 24%; width: min(48vw, 700px); animation: hover 5s ease-in-out infinite; display: block }
 .pig { width: 82% }
@@ -149,7 +152,7 @@ h1 { font-size: clamp(56px, 8.6vw, 124px); line-height: .92; color: #fff; -webki
   .hello { top: 84px; left: 18px; right: 18px; width: auto; translate: none }
   h1 { font-size: clamp(56px, 18.5vw, 130px) }
   .hello p { margin: 20px 0 24px }
-  .hello .acts { gap: 14px }
+  .hello .acts { gap: 24px 14px }
   .hello .btn { font-size: clamp(14px, 4.1vw, 18px); padding: 0 14px; gap: 7px; min-height: 50px }
   .flight { top: auto; bottom: 112px; right: 0; left: 0; width: min(94vw, 44svh); margin-inline: auto }
   .wolf { right: 0; top: 60%; width: 25% }

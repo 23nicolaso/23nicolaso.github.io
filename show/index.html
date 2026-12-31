@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Show</title>
+<meta name="description" content="A pixel critter band plays an original game show soundtrack, live in the browser. Pick a score sheet, or have them play a song written on the spot.">
+<meta property="og:title" content="The Show">
+<meta property="og:description" content="Pick a score and a pixel critter band plays it live.">
+<meta property="og:image" content="https://www.nicolasollivier.dev/art/show.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a1d5c">
+<link rel="icon" href="../art/pig-still.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root { --plum: #3a1d5c; --gold: #ffc93c; --title: 'Titan One', 'Arial Rounded MT Bold', system-ui, sans-serif }
+* { box-sizing: border-box; margin: 0; min-width: 0; -webkit-tap-highlight-color: transparent }
+[hidden] { display: none !important }
+html, body { height: 100%; overflow: hidden; background: #b93247; color-scheme: light }
+body { font: 600 15px/1.35 Figtree, system-ui, sans-serif; color: #fff }
+button, a { font: inherit; color: inherit; touch-action: manipulation }
+button { cursor: pointer; border: 0; background: none; padding: 0 }
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 10px }
+canvas { display: block; image-rendering: pixelated }
+#scene { outline: 0; position: fixed; inset: 0; width: 100%; height: 100% }
+h1, #list b, #nm { font-family: var(--title); font-weight: 400; line-height: 1.08; paint-order: stroke fill; -webkit-text-stroke: .2em var(--plum) }
+
+/* score sheets pinned to the closed curtains */
+#pick { position: fixed; inset: 0; overflow-y: auto; display: grid; align-content: safe center; justify-items: center; gap: clamp(14px, 2.6vh, 26px); padding: clamp(16px, 3vh, 36px) max(4vw, 16px); transition: opacity .35s, visibility .35s; background: radial-gradient(#3a0c2200 40%, #3a0c2299) }
+h1 { font-size: clamp(30px, 4.6vw, 52px); text-align: center }
+#list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2.2vh, 22px) clamp(12px, 2vw, 26px); width: min(1080px, 100%) }
+#list .any { grid-column: span 2 }
+#list button { display: block; width: 100%; text-align: center; transition: transform .14s }
+#list button:hover, #list button:focus-visible { transform: translateY(-5px) rotate(-.8deg) }
+#list li:nth-child(even) button:hover { transform: translateY(-5px) rotate(.8deg) }
+#list button:active { transform: translateY(2px) }
+#list canvas { width: 100%; max-width: 256px; margin: 0 auto; aspect-ratio: 128 / 46 }
+#list b { display: block; margin-top: 4px; font-size: clamp(16px, 1.5vw, 19px) }
+#list span { display: block; margin-top: 3px; text-shadow: 0 1px 2px #5a1226 }
+.any b { color: var(--gold) }
+.live #pick, .tune #pick { opacity: 0; visibility: hidden }
+
+/* while they play */
+#bar { position: fixed; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px max(14px, env(safe-area-inset-left)); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s }
+.live #bar, .tune #bar { opacity: 1; visibility: visible }
+.idle #bar { opacity: 0 }
+.idle { cursor: none }
+#bar p { margin-right: auto; padding-left: 6px; text-shadow: 0 1px 3px #000a }
+#nm { display: block; font-size: 21px }
+#bar button { min-height: 44px; padding: 0 16px; border-radius: 14px; font: 16px/1 var(--title); color: var(--plum); background: #fff; box-shadow: 0 4px 0 #c9b6e4, 0 4px 0 3px var(--plum), 0 0 0 3px var(--plum) }
+#bar button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c9b6e4, 0 1px 0 3px var(--plum), 0 0 0 3px var(--plum) }
+#bar #back { background: var(--gold) }
+#wait { position: fixed; inset: 0; display: grid; place-items: center; font: 30px var(--title); -webkit-text-stroke: .2em var(--plum); paint-order: stroke fill; opacity: 0; pointer-events: none }
+.tune #wait { opacity: 1; transition: opacity .2s .25s }
+#site { position: fixed; left: 14px; top: 12px; z-index: 2; padding: 10px 14px; border-radius: 14px; background: var(--plum); text-decoration: none; font-weight: 800 }
+.live #site, .tune #site { display: none }
+#live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+@media (max-width: 1000px) { #list { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 620px) {
+  #list { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #pick { align-content: start; padding-top: 72px }
+  #bar { padding: 10px }
+  #full { display: none }
+  #bar p { order: 9; flex-basis: 100% }
+  #bar button { padding: 0 12px; font-size: 14px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+</head>
+<body class="pick">
+<canvas id="scene" tabindex="-1" role="img" aria-label="A pixel-art critter band on a game show stage. Sheet music scrolls above them as they play."></canvas>
+<a id="site" href="../" hidden>Back to site</a>
+<main id="pick">
+  <h1>What should they play?</h1>
+  <ul id="list"></ul>
+</main>
+<div id="wait" aria-hidden="true">Tuning up</div>
+<div id="bar">
+  <button type="button" id="back">Pick another</button>
+  <p><span id="nm"></span><span id="sub"></span></p>
+  <button type="button" id="again" hidden>Another surprise</button>
+  <button type="button" id="hold">Pause</button>
+  <button type="button" id="full">Full screen</button>
+</div>
+<p id="live" role="status"></p>
+<noscript><p style="position:fixed;inset:auto 0 20px;text-align:center">The band needs JavaScript to play.</p></noscript>
+<script src="show.js"></script>
+</body>
+</html>
